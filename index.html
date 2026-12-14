@@ -116,19 +116,18 @@
     </div>
   </div>
 
-  <h3 class="text-2xl font-bold mb-6 border-b pb-1 text-indigo-600 dark:text-indigo-400" data-i18n="about.edu">学歴・語学</h3>
+  <h3 class="text-2xl font-bold mb-6 border-b pb-1 text-indigo-600 dark:text-indigo-400" data-i18n="about.edu">学歴</h3>
   <div class="space-y-4">
-    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
       <span class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold whitespace-nowrap shrink-0">2019.04–2021.03</span>
       <p class="font-medium" data-i18n="about.eduItem1">京都芸術大学 大学院 芸術研究科 デザイン領域 修了</p>
     </div>
-    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
-      <span class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold whitespace-nowrap shrink-0">2013.09–2017.06</span>
-      <p class="font-medium" data-i18n="about.eduItem2">福建農林大学 金山学院 芸術デザイン専攻 卒業</p>
-    </div>
-    <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
-      <span class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold whitespace-nowrap shrink-0" data-i18n="about.eduCertLabel">語学</span>
-      <p class="font-medium" data-i18n="about.eduCert">日本語能力試験（JLPT）N1</p>
+  </div>
+
+  <h3 class="text-2xl font-bold mt-10 mb-6 border-b pb-1 text-indigo-600 dark:text-indigo-400" data-i18n="about.certTitle">語学資格</h3>
+  <div class="space-y-4">
+    <div class="flex items-start p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
+      <p class="font-medium col-span-full" data-i18n="about.eduCert">日本語能力試験（JLPT）N1</p>
     </div>
   </div>
 
@@ -328,8 +327,8 @@
       <img src="images/flowers-weibo-avatar.png" alt="Weibo"
            class="w-20 h-20 rounded-full object-cover border border-gray-300 dark:border-gray-600 shadow-md mr-4">
       <div>
-        <h4 class="font-semibold text-lg text-indigo-600 dark:text-indigo-400" data-i18n="portfolio.flowers.weiboTitle">FLOWERS 中国語ファンアカウント（Weibo）</h4>
-        <p class="text-sm text-gray-600 dark:text-gray-300" data-i18n="portfolio.flowers.weiboDesc">公式と連携し、中国語圏向けの情報発信を担当しています。</p>
+        <h4 class="font-semibold text-lg text-indigo-600 dark:text-indigo-400" data-i18n="portfolio.flowers.weiboTitle">FLOWERS ファンアカウント（Weibo）</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300" data-i18n="portfolio.flowers.weiboDesc">公式と連携し、中国語圏向けのアカウント運営と情報発信を担当しています。</p>
       </div>
     </a>
   </div>
@@ -489,8 +488,8 @@
         <img src="images/yurika-weibo-avatar.jpg" alt="Weibo"
              class="w-20 h-20 rounded-full object-cover border border-gray-300 dark:border-gray-600 shadow-md mr-4">
         <div>
-          <h4 class="font-semibold text-lg text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.weiboTitle">中村ゆりかの非公式ファンアカウント（Weibo）</h4>
-          <p class="text-sm text-gray-600 dark:text-gray-300" data-i18n="me.oshikatsu.weiboDesc">主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。</p>
+          <h4 class="font-semibold text-lg text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.weiboTitle">中村ゆりか ファンアカウント（Weibo）</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300" data-i18n="me.oshikatsu.weiboDesc">非公式のファンアカウントです。主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。</p>
         </div>
       </a>
     </div>
@@ -620,10 +619,9 @@ const i18n = {
       p1:"2023年9月から、株式会社Yostarの『アズールレーン』チームで週次アップデートのQAを担当しています。更新内容を自ら確認し、受入テストと回帰テストを実施しています。不具合の修正状況を追跡し、テストケースの標準化も進めています。OpenAI Codexを活用してQA支援ツールや受入テスト用スクリプトを開発・保守し、計7件のツールと作業フローを整理しました。",
       p2:"CTW株式会社では、日本市場向けの複数タイトルでプロジェクトマネジメントと運営を担当しました。中国の開発チームや社内のデザイン・マーケティング部門と連携し、イベントやパック販売の企画、KPI分析に携わりました。",
       p3:"『FLOWERS』シリーズ4作品の簡体字中国語ローカライズでは、チームリーダーとして海外販売会社との折衝や進行管理を担当し、翻訳・校正・動作検証を経て、中国語版のSteam正式配信に携わりました。",
-      edu:"学歴・語学",
+      edu:"学歴",
       eduItem1:"京都芸術大学 大学院 芸術研究科 デザイン領域 修了",
-      eduItem2:"福建農林大学 金山学院 芸術デザイン専攻 卒業",
-      eduCertLabel:"語学",
+      certTitle:"語学資格",
       eduCert:"日本語能力試験（JLPT）N1",
       job1:"八紘電機株式会社　照明案件の進行管理、中国工場との調整、販促物の制作",
       job2:"CTW株式会社　ゲーム運営・PM、イベントとパック販売の企画、KPI分析、開発・社内チームとの調整",
@@ -644,8 +642,8 @@ const i18n = {
       planDesc:"プロジェクト背景と翻訳の方向性。",
 	  flowersTitle: "PCゲーム『FLOWER・四季』日中翻訳プロジェクト",
       flowers:{
-        weiboTitle:"FLOWERS 中国語ファンアカウント（Weibo）",
-        weiboDesc:"公式と連携し、中国語圏向けの情報発信を担当しています。",
+        weiboTitle:"FLOWERS ファンアカウント（Weibo）",
+        weiboDesc:"公式と連携し、中国語圏向けのアカウント運営と情報発信を担当しています。",
         spring:"FLOWERS シリーズ第1作「春篇」。<br>進行管理、翻訳、校正および画像処理の統括を担当。",
         summer:"FLOWERS シリーズ第2作「夏篇」。<br>進行管理、翻訳、校正および画像処理の統括を担当。",
         autumn:"FLOWERS シリーズ第3作「秋篇」。<br>進行管理、翻訳、校正および画像処理の統括を担当。",
@@ -666,8 +664,8 @@ const i18n = {
       travel:{title:"旅行"},
       oshikatsu:{
         title:"推し活",
-        weiboTitle:"中村ゆりかの非公式ファンアカウント（Weibo）",
-        weiboDesc:"主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。",
+        weiboTitle:"中村ゆりか ファンアカウント（Weibo）",
+        weiboDesc:"非公式のファンアカウントです。主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。",
         fan1:"Fanletter Book製作①",fan2:"Fanletter Book製作②",fan3:"Fanletter Book製作③",event:"応援イベント企画"
       },
       goods:{title:"グッズ製作",card:"グッズ制作"}
@@ -683,10 +681,9 @@ const i18n = {
       p1:"Since September 2023, I’ve been responsible for weekly release QA on Yostar’s Azur Lane team. I independently verify release contents, run acceptance and regression tests, follow up on defects, and standardize test cases. I use OpenAI Codex to develop and maintain QA support tools and acceptance test scripts, and have documented seven tools and workflows.",
       p2:"At CTW, I managed projects and live operations for games in the Japanese market. I coordinated with developers in China and internal design and marketing teams, planned in-game events and offers, and used KPI analysis to evaluate their performance.",
       p3:"I also led the Simplified Chinese localization of four FLOWERS titles, coordinating with the publisher and the team and contributing to translation, editing, and testing for the official releases on Steam.",
-      edu:"Education and Language",
+      edu:"Education",
       eduItem1:"Kyoto University of the Arts, Graduate School of Arts, Design (master’s degree)",
-      eduItem2:"Jinshan College, Fujian Agriculture and Forestry University, Art and Design (bachelor’s degree)",
-      eduCertLabel:"Language",
+      certTitle:"Language Qualifications",
       eduCert:"Japanese-Language Proficiency Test (JLPT) N1",
       job1:"Yahiro Electric Co., Ltd. — Lighting project coordination, liaison with Chinese factories, and promotional design",
       job2:"CTW Inc. — Game live operations and project management, event and offer planning, KPI analysis, and cross-team coordination",
@@ -707,8 +704,8 @@ const i18n = {
       plan:"FLOWERS Localization Proposal",
       planDesc:"Project Background and Translation Direction.",
       flowers:{
-        weiboTitle:"FLOWERS Chinese-Language Fan Account (Weibo)",
-        weiboDesc:"I work with the official team and share updates for Chinese-speaking fans.",
+        weiboTitle:"FLOWERS Fan Account (Weibo)",
+        weiboDesc:"I help run this Chinese-language fan account and work with the official team to share updates.",
         spring:"Series Vol.1 “Spring”. <br>Coordinated schedule, translation, proofreading, and image editing.",
         summer:"Series Vol.2 “Summer”. <br>Coordinated schedule, translation, proofreading, and image editing.",
         autumn:"Series Vol.3 “Autumn”. <br>Coordinated schedule, translation, proofreading, and image editing.",
@@ -729,8 +726,8 @@ const i18n = {
       travel:{title:"Travel"},
       oshikatsu:{
         title:"Oshi Activities",
-        weiboTitle:"Unofficial Yurika Nakamura Fan Account (Weibo)",
-        weiboDesc:"As a core member of the team, I help run the account and share translations and fan activity updates.",
+        weiboTitle:"Yurika Nakamura Fan Account (Weibo)",
+        weiboDesc:"I’m a core member of the team behind this unofficial account. I share translations and fan activity updates.",
         fan1:"Fanletter Book I",fan2:"Fanletter Book II",fan3:"Fanletter Book III",event:"Cheering Event Plan"
       },
       goods:{title:"Merch Making",card:"Merchandise Design"}
@@ -746,10 +743,9 @@ const i18n = {
       p1:"自 2023 年 9 月起在 Yostar《碧蓝航线》团队负责周更版本 QA，独立核对版本内容，执行验收与回归测试，跟进缺陷并推动测试用例标准化。使用 OpenAI Codex 开发和维护 QA 辅助工具及验收脚本，整理了 7 项工具与工作流。",
       p2:"此前，我在 CTW 负责多款日本市场游戏的项目管理与运营，协调中国开发团队和公司内部的美术、市场团队，参与活动与礼包企划，并通过 KPI 分析评估运营效果。",
       p3:"我也曾带领团队完成《FLOWERS》系列四部作品的简体中文本地化，负责发行商沟通与团队协调，参与翻译、校对和测试，推动中文版在 Steam 正式发行。",
-      edu:"学历与语言",
+      edu:"学历",
       eduItem1:"京都艺术大学 研究生院 艺术研究科 设计领域 艺术硕士",
-      eduItem2:"福建农林大学金山学院 艺术设计专业 本科",
-      eduCertLabel:"语言",
+      certTitle:"语言资格",
       eduCert:"日语能力考试 JLPT N1",
       job1:"八紘電機株式会社　跟进照明项目、对接中国工厂、设计和制作宣传物",
       job2:"CTW株式会社　游戏运营与项目管理、活动与礼包企划、KPI 分析及跨团队协调",
@@ -770,8 +766,8 @@ const i18n = {
       plan:"FLOWERS 本地化企划书",
       planDesc:"项目背景与翻译方针。",
       flowers:{
-        weiboTitle:"FLOWERS 中文粉丝账号（微博）",
-        weiboDesc:"与官方合作，负责面向中文用户发布资讯。",
+        weiboTitle:"FLOWERS 粉丝账号（微博）",
+        weiboDesc:"与官方团队合作，负责账号运营，并面向中文读者发布资讯。",
         spring:"系列第一作《春篇》。<br>负责统筹进度管理、翻译、校对及图片处理。",
         summer:"系列第二作《夏篇》。<br>负责统筹进度管理、翻译、校对及图片处理。",
         autumn:"系列第三作《秋篇》。<br>负责统筹进度管理、翻译、校对及图片处理。",
@@ -792,8 +788,8 @@ const i18n = {
       travel:{title:"旅行"},
       oshikatsu:{
         title:"应援活动",
-        weiboTitle:"中村百合香中文日记（微博非官方粉丝账号）",
-        weiboDesc:"作为主要成员参与账号运营，发布翻译和应援活动资讯。",
+        weiboTitle:"中村百合香 粉丝账号（微博）",
+        weiboDesc:"「中村百合香中文日记」是非官方粉丝账号。我作为主要成员参与运营，发布翻译和应援活动资讯。",
         fan1:"活动应援册制作①",fan2:"活动应援册制作②",fan3:"活动应援册制作③",event:"线下应援活动企划"
       },
       goods:{title:"周边制作",card:"周边设计"}
