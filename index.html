@@ -203,7 +203,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   <div class="space-y-4">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
       <span class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold whitespace-nowrap shrink-0">2019.04–2021.03</span>
-      <p class="font-bold" data-i18n="about.eduItem1">京都芸術大学 大学院 芸術研究科 デザイン領域 修了</p>
+      <h4 class="heading-company text-base font-bold leading-snug text-gray-900 dark:text-gray-100" data-i18n="about.eduItem1">京都芸術大学 大学院 芸術研究科 デザイン領域 修了</h4>
     </div>
   </div>
 
@@ -232,23 +232,35 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
     </div>
   </div>
 
-  <h3 class="heading-subsection text-2xl font-bold mt-10 mb-6 border-b pb-1 text-indigo-600 dark:text-indigo-400" data-i18n="about.certTitle">語学資格</h3>
+  <h3 class="heading-subsection text-2xl font-bold mt-10 mb-6 border-b pb-1 text-indigo-600 dark:text-indigo-400" data-i18n="about.certTitle">語学・資格</h3>
   <div class="space-y-4">
-    <div class="flex items-start p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
-      <p class="font-bold col-span-full" data-i18n="about.eduCert">日本語能力試験（JLPT）N1</p>
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
+      <div class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold shrink-0 whitespace-nowrap sm:w-36" data-i18n="about.languageLabel">語学</div>
+      <div class="min-w-0">
+        <h4 class="heading-company text-base font-bold leading-snug text-gray-900 dark:text-gray-100" data-i18n="about.eduCert">日本語能力試験（JLPT）N1</h4>
+      </div>
     </div>
-    <div id="duolingo-scores" class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow">
-      <h4 class="heading-card font-semibold" data-i18n="about.duolingoTitle">Duolingo 学習スコア</h4>
-      <dl class="flex flex-wrap gap-x-6 gap-y-2 mt-2 text-sm">
-        <div class="flex items-baseline gap-2">
-          <dt data-i18n="about.duolingoKorean">韓国語</dt>
-          <dd class="font-semibold tabular-nums">12.2</dd>
-        </div>
-        <div class="flex items-baseline gap-2">
-          <dt data-i18n="about.duolingoCantonese">広東語</dt>
-          <dd class="font-semibold tabular-nums">15.0</dd>
-        </div>
-      </dl>
+    <div id="duolingo-scores" class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
+      <div class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold shrink-0 whitespace-nowrap sm:w-36" data-i18n="about.languageLabel">語学</div>
+      <div class="min-w-0">
+        <h4 class="heading-company text-base font-bold leading-snug text-gray-900 dark:text-gray-100" data-i18n="about.duolingoTitle">Duolingo 学習スコア</h4>
+        <dl class="qualification-score-details flex flex-wrap gap-x-6 gap-y-2 mt-1 text-sm font-normal leading-relaxed text-gray-600 dark:text-gray-300">
+          <div class="flex items-baseline gap-2">
+            <dt data-i18n="about.duolingoKorean">韓国語</dt>
+            <dd class="font-bold tabular-nums">12.2</dd>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <dt data-i18n="about.duolingoCantonese">広東語</dt>
+            <dd class="font-bold tabular-nums">15.0</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow transition transform hover:shadow-lg hover:scale-105">
+      <div class="text-sm text-indigo-600 dark:text-indigo-300 font-semibold shrink-0 whitespace-nowrap sm:w-36" data-i18n="about.qualificationLabel">資格</div>
+      <div class="min-w-0">
+        <h4 class="heading-company text-base font-bold leading-snug text-gray-900 dark:text-gray-100" data-i18n="about.drivingLicence">普通自動車運転免許（AT限定）</h4>
+      </div>
     </div>
   </div>
 </section>
@@ -754,7 +766,10 @@ const i18n = {
       p3:"『FLOWERS』シリーズ4作品の簡体字中国語ローカライズでは、チームリーダーとして海外販売会社との折衝や進行管理を担当し、翻訳・校正・動作検証を経て、中国語版のSteam正式配信に携わりました。",
       edu:"学歴",
       eduItem1:"京都芸術大学 大学院 芸術研究科 デザイン領域 修了",
-      certTitle:"語学資格",
+      certTitle: "語学・資格",
+      languageLabel: "語学",
+      qualificationLabel: "資格",
+      drivingLicence: "普通自動車運転免許（AT限定）",
       eduCert:"日本語能力試験（JLPT）N1",
       duolingoTitle: "Duolingo 学習スコア",
       duolingoKorean: "韓国語",
@@ -823,7 +838,10 @@ const i18n = {
       p3:"I also led the Simplified Chinese localization of four FLOWERS titles, coordinating with the publisher and the team and contributing to translation, editing, and testing for the official releases on Steam.",
       edu:"Education",
       eduItem1:"Kyoto University of the Arts, Graduate School of Arts, Design (master’s degree)",
-      certTitle:"Language Qualifications",
+      certTitle: "Languages & Qualifications",
+      languageLabel: "Language",
+      qualificationLabel: "Qualification",
+      drivingLicence: "Standard Driver’s License (Automatic Transmission Only)",
       eduCert:"Japanese-Language Proficiency Test (JLPT) N1",
       duolingoTitle: "Duolingo Learning Scores",
       duolingoKorean: "Korean",
@@ -892,7 +910,10 @@ const i18n = {
       p3:"我也曾带领团队完成《FLOWERS》系列四部作品的简体中文本地化，负责发行商沟通与团队协调，参与翻译、校对和测试，推动中文版在 Steam 正式发行。",
       edu:"学历",
       eduItem1:"京都艺术大学 研究生院 艺术研究科 设计领域 艺术硕士",
-      certTitle:"语言资格",
+      certTitle: "语言与资格",
+      languageLabel: "语言",
+      qualificationLabel: "资格",
+      drivingLicence: "普通汽车驾驶证（AT 限定）",
       eduCert:"日语能力考试 JLPT N1",
       duolingoTitle: "多邻国学习分数",
       duolingoKorean: "韩语",
@@ -971,7 +992,10 @@ const i18n = {
       "p3": "《FLOWERS》 시리즈 4편의 중국어 간체 현지화를 팀 리더로서 이끌었습니다. 퍼블리셔와의 소통과 팀 내 조율을 맡고, 번역·교정·테스트에 참여해 중국어판의 Steam 정식 출시를 지원했습니다.",
       "edu": "학력",
       "eduItem1": "교토예술대학교 대학원 예술연구과 디자인 분야 예술학 석사",
-      "certTitle": "어학 자격",
+      "certTitle": "어학 및 자격",
+      "languageLabel": "어학",
+      "qualificationLabel": "자격",
+      "drivingLicence": "일반 자동차 운전면허(자동변속기 한정)",
       "eduCert": "일본어능력시험(JLPT) N1",
       "duolingoTitle": "듀오링고 학습 점수",
       "duolingoKorean": "한국어",
