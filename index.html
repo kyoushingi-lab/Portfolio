@@ -75,6 +75,56 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   .lang-switch { gap: 0; padding-inline: 0; }
   .lang-btn { min-width: 2.25rem; min-height: 2.5rem; padding-inline: 0; }
 }
+
+/* Keep the cat panels and selected project previews aligned. */
+.cat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
+}
+.cat-gallery { position: relative; min-width: 0; }
+.cat-gallery::before { content: ''; display: block; aspect-ratio: 16 / 9; }
+:is(#me, #me-basic) .cat-gallery > .swiper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:is(#me, #me-basic) .cat-gallery :is(.swiper-slide, img) { height: 100%; }
+.cat-gallery img { display: block; width: 100%; }
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
+}
+.showcase-grid > .showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  min-width: 0;
+  padding: 1rem;
+}
+.showcase-grid .showcase-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 460 / 215;
+  object-fit: contain;
+}
+.showcase-caption { min-block-size: 6.5rem; overflow-wrap: anywhere; }
+.showcase-card > p.showcase-caption { display: grid; place-content: center; }
+.showcase-caption > p { margin-top: .25rem; }
+@media (min-width: 640px) {
+  .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .cat-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
   </style>
 </head>
 <body class="bg-gray-100 text-gray-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
@@ -215,37 +265,37 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 
       <details class="mb-6">
         <summary class="heading-role cursor-pointer font-medium text-gray-800 dark:text-gray-200" data-i18n="works.role.gd"></summary>
-        <div class="grid md:grid-cols-3 gap-6 mt-4">
+        <div class="showcase-grid mt-4">
           <!-- 公司目录 -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://drive.google.com/file/d/1aWW4SiwCUDK8FGguC-LIVNoTABj5q201/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1aWW4SiwCUDK8FGguC-LIVNoTABj5q201/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1aWW4SiwCUDK8FGguC-LIVNoTABj5q201/view?usp=drive_link">
-            <img src="images/yahiro_design1.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yahiro.catalog"></p>
+            <img src="images/yahiro_design1.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.catalog"></p>
           </a>
           <!-- 公司宣传册 -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://drive.google.com/file/d/1eYd87OIsM2YriO2sOBLkEI-Gc0UjgQQY/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1eYd87OIsM2YriO2sOBLkEI-Gc0UjgQQY/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1eYd87OIsM2YriO2sOBLkEI-Gc0UjgQQY/view?usp=drive_link">
-            <img src="images/yahiro_design2.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yahiro.pamphlet"></p>
+            <img src="images/yahiro_design2.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.pamphlet"></p>
           </a>
         </div>
       </details>
 
       <details class="mb-6">
         <summary class="heading-role cursor-pointer font-medium text-gray-800 dark:text-gray-200" data-i18n="works.role.ep"></summary>
-        <div class="grid md:grid-cols-3 gap-6 mt-4">
+        <div class="showcase-grid mt-4">
           <!-- 公司作品集案例 -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://drive.google.com/file/d/105B7EzpLmAPlZHYhTZ3IOCx67rGuOO-H/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1n8MVSPdsWKTOwMza81-0vFj3XnsPUL3_/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1fgDihuhetkbLAS6hPFTLXrlIyvK9GUBh/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1VLnRPkKOyLcxTnjHlzFXNpfv9ZxBEagu/view?usp=drive_link">
-            <img src="images/yahiro_event.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yahiro.case"></p>
+            <img src="images/yahiro_event.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.case"></p>
           </a>
         </div>
       </details>
@@ -299,24 +349,24 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 
       <details>
         <summary class="heading-role cursor-pointer font-medium text-gray-800 dark:text-gray-200" data-i18n="works.role.op"></summary>
-        <div class="grid md:grid-cols-3 gap-6 mt-4">
+        <div class="showcase-grid mt-4">
           <!-- 游戏礼包售卖 PDF -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://drive.google.com/file/d/1Gf_nrrbmCQT2N5nIlAf48qYRRYandxsW/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/11he4c7U9pXixkHvpzYWubbx9tGZEYvhi/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1eysFGq5zlpgJaWAlCxfzGA-XFToH3guQ/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1no110tNazKbd_o2s2LL_B5R236zGzfuB/view?usp=drive_link">
-            <img src="images/ctw_game1.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.ctw.kpi"></p>
+            <img src="images/ctw_game1.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.ctw.kpi"></p>
           </a>
           <!-- 游戏活动策划 PDF -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://drive.google.com/file/d/1xv6WF43d-bgWQIg7iHVD2GaClt37v6He/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1PdAU5H5puU5_5z88h1p-fJ9u0wRLuhBM/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/12e5tAGpP7HwcAdG6BJvHa9M5vWRc7z9B/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1d9B1V7BYaiZLhLbC4kqAHuVfIeQ0MB2m/view?usp=drive_link">
-            <img src="images/ctw_game2.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.ctw.event"></p>
+            <img src="images/ctw_game2.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.ctw.event"></p>
           </a>
         </div>
       </details>
@@ -328,30 +378,30 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 
       <details class="mb-6">
         <summary class="heading-role cursor-pointer font-medium text-gray-800 dark:text-gray-200" data-i18n="works.role.qa"></summary>
-        <div class="grid md:grid-cols-3 gap-6 mt-4">
+        <div class="showcase-grid mt-4">
           <!-- QA 用例（Google 表格）也按 pdf-link 处理，保持统一密码弹窗体验 -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://docs.google.com/spreadsheets/d/19C02X-HV6lsJRzRN_Bu52m--RgqSJ8LLLgM6fZoFfWk/edit?usp=sharing"
              data-link-en="https://docs.google.com/spreadsheets/d/19C02X-HV6lsJRzRN_Bu52m--RgqSJ8LLLgM6fZoFfWk/edit?usp=sharing"
              data-link-zh="https://docs.google.com/spreadsheets/d/19C02X-HV6lsJRzRN_Bu52m--RgqSJ8LLLgM6fZoFfWk/edit?usp=sharing">
-            <img src="images/a-qa.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yostar.qaCases"></p>
+            <img src="images/a-qa.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.qaCases"></p>
           </a>
           <!-- 伤害计算器（站点）也可按 pdf-link 保持一致，或改成普通外链 i18n-href。这里按 pdf-link 处理。 -->
-          <a href="#" class="pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="#" class="showcase-card pdf-link block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-link-ja="https://kyoushingi-lab.github.io/Azurlane-damage-calc/"
              data-link-en="https://kyoushingi-lab.github.io/Azurlane-damage-calc/"
              data-link-zh="https://kyoushingi-lab.github.io/Azurlane-damage-calc/">
-            <img src="images/a-calc.png" alt="" class="w-full h-32 object-contain mb-3 rounded">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yostar.calc"></p>
+            <img src="images/a-calc.png" alt="" class="showcase-preview rounded">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.calc"></p>
           </a>
-          <a href="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1636601495#gid=1636601495" class="i18n-href block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
+          <a href="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1636601495#gid=1636601495" class="showcase-card i18n-href block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
              data-href-ja="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1636601495#gid=1636601495"
              data-href-en="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1001275174#gid=1001275174"
              data-href-ko="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=274116773#gid=274116773"
              data-href-zh="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
-            <img src="images/codex-acceptance-tool.png" alt="" class="w-full h-32 object-contain mb-3 rounded" loading="lazy" decoding="async" width="1536" height="1024">
-            <p class="heading-card font-semibold text-center" data-i18n="works.yostar.codexAcceptance">Codexを活用した検収ツール</p>
+            <img src="images/codex-acceptance-tool.png" alt="" class="showcase-preview rounded" loading="lazy" decoding="async" width="1536" height="1024">
+            <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.codexAcceptance">Codexを活用した検収ツール</p>
           </a>
         </div>
       </details>
@@ -393,37 +443,41 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
     </a>
   </div>
 
-  <!-- 春夏 -->
-  <div class="grid md:grid-cols-2 gap-6 mb-6">
+  <div class="showcase-grid">
     <a href="https://store.steampowered.com/app/452440/Flowers_Le_volume_sur_printemps/" target="_blank"
-       class="portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105">
-      <img src="https://cdn.akamai.steamstatic.com/steam/apps/452440/header.jpg" class="w-full h-56 object-cover rounded-lg mb-3" alt="">
-      <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur printemps-</h4>
-      <p class="text-sm" data-i18n="portfolio.flowers.spring"></p>
+       class="showcase-card portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition">
+      <img src="https://cdn.akamai.steamstatic.com/steam/apps/452440/header.jpg" class="showcase-preview rounded-lg" alt="">
+      <div class="showcase-caption">
+        <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur printemps-</h4>
+        <p class="text-sm" data-i18n="portfolio.flowers.spring"></p>
+      </div>
     </a>
 
     <a href="https://store.steampowered.com/app/858940/Flowers_Le_volume_sur_ete/" target="_blank"
-       class="portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105">
-      <img src="https://cdn.akamai.steamstatic.com/steam/apps/858940/header.jpg" class="w-full h-56 object-cover rounded-lg mb-3" alt="">
-      <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur été-</h4>
-      <p class="text-sm" data-i18n="portfolio.flowers.summer"></p>
+       class="showcase-card portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition">
+      <img src="https://cdn.akamai.steamstatic.com/steam/apps/858940/header.jpg" class="showcase-preview rounded-lg" alt="">
+      <div class="showcase-caption">
+        <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur été-</h4>
+        <p class="text-sm" data-i18n="portfolio.flowers.summer"></p>
+      </div>
     </a>
-  </div>
 
-  <!-- 秋冬 -->
-  <div class="grid md:grid-cols-2 gap-6">
     <a href="https://store.steampowered.com/app/1238730/Flowers_Le_volume_sur_automne/" target="_blank"
-       class="portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105">
-      <img src="https://cdn.akamai.steamstatic.com/steam/apps/1238730/header.jpg" class="w-full h-56 object-cover rounded-lg mb-3" alt="">
-      <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur automne-</h4>
-      <p class="text-sm" data-i18n="portfolio.flowers.autumn"></p>
+       class="showcase-card portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition">
+      <img src="https://cdn.akamai.steamstatic.com/steam/apps/1238730/header.jpg" class="showcase-preview rounded-lg" alt="">
+      <div class="showcase-caption">
+        <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur automne-</h4>
+        <p class="text-sm" data-i18n="portfolio.flowers.autumn"></p>
+      </div>
     </a>
 
     <a href="https://store.steampowered.com/app/1921560/Flowers_Le_volume_sur_hiver/" target="_blank"
-       class="portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105">
-      <img src="https://cdn.akamai.steamstatic.com/steam/apps/1921560/header.jpg" class="w-full h-56 object-cover rounded-lg mb-3" alt="">
-      <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur hiver-</h4>
-      <p class="text-sm" data-i18n="portfolio.flowers.winter"></p>
+       class="showcase-card portfolio-card p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition">
+      <img src="https://cdn.akamai.steamstatic.com/steam/apps/1921560/header.jpg" class="showcase-preview rounded-lg" alt="">
+      <div class="showcase-caption">
+        <h4 class="heading-card font-semibold text-lg">Flowers -Le volume sur hiver-</h4>
+        <p class="text-sm" data-i18n="portfolio.flowers.winter"></p>
+      </div>
     </a>
   </div>
 </section>
@@ -472,22 +526,24 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   <!-- 板块标题（猫 / Cat / 猫咪） -->
   <h3 class="heading-subsection font-semibold text-xl mb-6 text-indigo-600 dark:text-indigo-400" data-i18n="me.cat.section"></h3>
 
-  <div class="grid md:grid-cols-2 gap-8 items-start">
+  <div class="cat-layout">
     <!-- 左：轮播 -->
-    <div class="swiper w-full h-80 rounded-lg shadow-md transition transform hover:shadow-xl hover:scale-105">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide"><img src="images/cat1.jpg" alt="Nerine" class="w-full h-80 object-cover rounded-lg"></div>
-        <div class="swiper-slide"><img src="images/cat2.jpg" alt="Nerine" class="w-full h-80 object-cover rounded-lg"></div>
-        <div class="swiper-slide"><img src="images/cat3.jpg" alt="Nerine" class="w-full h-80 object-cover rounded-lg"></div>
-        <div class="swiper-slide"><img src="images/cat4.jpg" alt="Nerine" class="w-full h-80 object-cover rounded-lg"></div>
+    <div class="cat-gallery">
+      <div class="swiper w-full rounded-lg shadow-md transition hover:shadow-xl">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="images/cat1.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
+          <div class="swiper-slide"><img src="images/cat2.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
+          <div class="swiper-slide"><img src="images/cat3.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
+          <div class="swiper-slide"><img src="images/cat4.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
     </div>
 
     <!-- 右：信息卡 -->
-    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl shadow-lg p-6 space-y-4 transition transform hover:shadow-xl hover:scale-105">
+    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl shadow-lg p-6 space-y-4 transition transform hover:shadow-xl">
       <!-- 猫的名字（单独一个 key） -->
       <h4 class="heading-card text-xl font-bold text-indigo-600 dark:text-indigo-400" data-i18n="me.cat.name"></h4>
 
