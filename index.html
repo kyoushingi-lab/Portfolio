@@ -125,6 +125,25 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 @media (min-width: 1024px) {
   .showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* Keep homepage typography consistent with the localized heading scale. */
+:is(#hero, #tab-home) h1 { font-family: Inter, sans-serif; }
+:is(#hero, #tab-home) :is([data-i18n="hero.tagline"], [data-i18n="hero.roles"]) {
+  font-family: var(--portfolio-font);
+}
+:is(#hero, #tab-home) [data-i18n="hero.tagline"] {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+:is(#hero, #tab-home) [data-i18n="hero.roles"] {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  :is(#hero, #tab-home) [data-i18n="hero.tagline"] { font-size: 1.125rem; }
+  :is(#hero, #tab-home) [data-i18n="hero.roles"] { font-size: 1rem; }
+}
   </style>
 </head>
 <body class="bg-gray-100 text-gray-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
