@@ -145,6 +145,64 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   :is(#hero, #tab-home) [data-i18n="hero.roles"] { font-size: 1rem; }
 }
   </style>
+  <style>
+    .resume-disclosure {
+      width: fit-content;
+      max-width: 100%;
+      margin-inline-start: auto;
+      font: inherit;
+    }
+    .resume-disclosure > summary {
+      display: block;
+      padding-block: .15em;
+      text-align: right;
+      font: inherit;
+      font-weight: 700;
+      color: #4f46e5;
+      cursor: pointer;
+      list-style: none;
+    }
+    .resume-disclosure > summary::-webkit-details-marker { display: none; }
+    .resume-disclosure > summary:hover { text-decoration: underline; }
+    .resume-disclosure :is(summary, a):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+    .resume-disclosure .resume-language { display: none; }
+    html:lang(ja) .resume-disclosure [lang="ja"],
+    html:lang(en) .resume-disclosure [lang="en"],
+    html:lang(ko) .resume-disclosure [lang="ko"],
+    html:lang(zh) .resume-disclosure [lang="zh"] { display: block; }
+    .resume-disclosure .resume-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .resume-options {
+      min-width: 9rem;
+      margin-top: .35rem;
+      padding: .25rem;
+      background: var(--surface, #fff);
+      border: 1px solid var(--line, #e2e8f0);
+      border-radius: .5rem;
+      box-shadow: 0 5px 16px rgb(15 23 42 / 10%);
+    }
+    .resume-options a {
+      display: block;
+      padding: .4rem .65rem;
+      border-radius: .25rem;
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+    }
+    .resume-options a:hover { background: rgb(79 70 229 / 8%); }
+    .dark .resume-disclosure > summary { color: #c4b5fd; }
+    .dark .resume-options { background: var(--surface, #1f2937); border-color: var(--line, #475569); }
+  </style>
 </head>
 <body class="bg-gray-100 text-gray-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
 
@@ -215,6 +273,32 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
       <p data-i18n="about.p1">2023年9月から、株式会社Yostarの『アズールレーン』チームで週次アップデートのQAを担当しています。更新内容を自ら確認し、受入テストと回帰テストを実施しています。不具合の修正状況を追跡し、テストケースの標準化も進めています。OpenAI Codexを活用してQA支援ツールや受入テスト用スクリプトを開発・保守し、計7件のツールと作業フローを整理しました。</p>
       <p data-i18n="about.p2">CTW株式会社では、日本市場向けの複数タイトルでプロジェクトマネジメントと運営を担当しました。中国の開発チームや社内のデザイン・マーケティング部門と連携し、イベントやパック販売の企画、KPI分析に携わりました。</p>
       <p data-i18n="about.p3">『FLOWERS』シリーズ4作品の簡体字中国語ローカライズでは、チームリーダーとして海外販売会社との折衝や進行管理を担当し、翻訳・校正・動作検証を経て、中国語版のSteam正式配信に携わりました。</p>
+      <details class="resume-disclosure">
+        <summary>
+          ALL
+          <span class="resume-language resume-sr-only" lang="ja"> 履歴書を選択</span>
+          <span class="resume-language resume-sr-only" lang="en"> Choose a résumé</span>
+          <span class="resume-language resume-sr-only" lang="ko"> 이력서 선택</span>
+          <span class="resume-language resume-sr-only" lang="zh"> 选择简历</span>
+        </summary>
+        <ul class="resume-options">
+          <li class="resume-language" lang="ja">
+            <a href="https://drive.google.com/file/d/13m5RQ5hh0Hw70EA_vEPr6EOOl-wAHTvs/view" target="_blank" rel="noopener noreferrer">履歴書</a>
+          </li>
+          <li class="resume-language" lang="ja">
+            <a href="https://drive.google.com/file/d/1dDsWwItHC2pFvoozwnCCAVVYP7Mdusj-/view" target="_blank" rel="noopener noreferrer">職務経歴書</a>
+          </li>
+          <li class="resume-language" lang="en">
+            <a href="https://drive.google.com/file/d/1fi0ftbvnNopgEybHLC6x4vGPBYpWBDCR/view" target="_blank" rel="noopener noreferrer">English Résumé</a>
+          </li>
+          <li class="resume-language" lang="ko">
+            <a href="https://drive.google.com/file/d/18OLiikcbsnArTaJucLIMa89Cf2fg4DBA/view" target="_blank" rel="noopener noreferrer">한국어 이력서</a>
+          </li>
+          <li class="resume-language" lang="zh">
+            <a href="https://drive.google.com/file/d/1mdjEcc6wv6y0im_eCE23VxTTAwoz5ZFK/view" target="_blank" rel="noopener noreferrer">中文简历</a>
+          </li>
+        </ul>
+      </details>
     </div>
   </div>
 
