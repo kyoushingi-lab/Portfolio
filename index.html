@@ -102,14 +102,39 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   min-width: 0;
   padding: 1rem;
 }
-.showcase-grid .showcase-preview {
+.work-poster-grid {
+  max-width: 56rem;
+}
+@media (max-width: 767px) {
+  .work-poster-grid { max-width: 18rem; }
+}
+
+.showcase-grid .showcase-preview,
+.showcase-media {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.showcase-grid .showcase-preview {
   height: auto;
-  aspect-ratio: 460 / 215;
   object-fit: contain;
 }
-.showcase-caption { min-block-size: 6.5rem; overflow-wrap: anywhere; }
+.showcase-media {
+  overflow: hidden;
+  border-radius: .5rem;
+}
+.showcase-media .showcase-preview {
+  height: 100%;
+  aspect-ratio: auto;
+  transform: scale(var(--preview-scale, 1));
+}
+/* Scale artwork with blank margins without enlarging the preview frame. */
+#works .showcase-preview[src$="/yahiro_event.png"] { --preview-scale: 1.85; }
+#works .showcase-preview:is([src$="/ctw_game1.png"], [src$="/ctw_game2.png"]) { --preview-scale: 1.24; }
+#works .showcase-preview[src$="/a-qa.png"] { --preview-scale: 1.06; }
+#works .showcase-preview[src$="/a-calc.png"] { --preview-scale: 1.04; }
+#works .showcase-preview[src$="/codex-acceptance-tool.png"] { --preview-scale: 1.42; }
+.showcase-caption { min-block-size: 4.75rem; overflow-wrap: anywhere; }
 .showcase-card > p.showcase-caption { display: grid; place-content: center; }
 .showcase-caption > p { margin-top: .25rem; }
 @media (min-width: 640px) {
@@ -139,6 +164,15 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 @media (max-width: 767px) {
   :is(#hero, #tab-home) [data-i18n="hero.tagline"] { font-size: 1.125rem; }
   :is(#hero, #tab-home) [data-i18n="hero.roles"] { font-size: 1rem; }
+}
+
+/* Full-width features share the same frame and keep the complete cover in view. */
+#portfolio img[src$="/flowers-pdf-preview.png"],
+:is(#me, #oshigoods) img[src$="/Elysia-goods.png"] {
+  width: 100%;
+  height: clamp(15rem, 30vw, 23rem);
+  object-fit: contain;
+  object-position: center;
 }
   </style>
   <style>
@@ -383,7 +417,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-ja="https://drive.google.com/file/d/1-9oDc3b9YwbY2qhVxlUA0A3FoIc0xoQq/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1-9oDc3b9YwbY2qhVxlUA0A3FoIc0xoQq/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1-9oDc3b9YwbY2qhVxlUA0A3FoIc0xoQq/view?usp=drive_link">
-            <img src="images/yahiro_design1.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/yahiro_design1.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.catalog"></p>
           </a>
           <!-- 公司宣传册 -->
@@ -391,7 +427,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-ja="https://drive.google.com/file/d/1grS-Mn-TKc97PdCuOxT10b8iPzBsFsJ9/view?usp=drive_link"
              data-link-en="https://drive.google.com/file/d/1grS-Mn-TKc97PdCuOxT10b8iPzBsFsJ9/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1grS-Mn-TKc97PdCuOxT10b8iPzBsFsJ9/view?usp=drive_link">
-            <img src="images/yahiro_design2.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/yahiro_design2.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.pamphlet"></p>
           </a>
         </div>
@@ -406,7 +444,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-en="https://drive.google.com/file/d/1PIEx1Ix47fuhHLxGvQhe8Hgsi-gwN96M/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1bq6gXYfWvcaZ1PKwG7svK9RCNeD7yeXa/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1I3aoAysDW1RNWfcYp4kT-QYe5oH2eMAk/view?usp=drive_link">
-            <img src="images/yahiro_event.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/yahiro_event.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yahiro.case"></p>
           </a>
         </div>
@@ -419,7 +459,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 
       <details class="mb-6">
         <summary class="heading-role cursor-pointer font-medium text-gray-800 dark:text-gray-200" data-i18n="works.role.pm"></summary>
-        <div class="grid md:grid-cols-3 gap-6 mt-4">
+        <div class="work-poster-grid grid md:grid-cols-3 gap-6 mt-4">
           <!-- 下面这 5 个是普通外链，改到第②段去做 data-href，多语言切换。这里只保留结构。 -->
           <a class="i18n-href block rounded-lg overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105"
              data-href-ja="https://g123.jp/news/kantai?lang=ja"
@@ -468,7 +508,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-en="https://drive.google.com/file/d/1BTqbszE2QnvaC25L4OFtyXkCHlNOK4rV/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/185d0Wx2DQpDrahpskO6A7g3I9TpBg-DK/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1KZ7W-Hi7MrqgxqMjduSEVgUAfYLVh45c/view?usp=drive_link">
-            <img src="images/ctw_game1.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/ctw_game1.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.ctw.kpi"></p>
           </a>
           <!-- 游戏活动策划 PDF -->
@@ -477,7 +519,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-en="https://drive.google.com/file/d/1e6J2oHnwVym-5DhLHigZgqeND4g6_heS/view?usp=drive_link"
              data-link-zh="https://drive.google.com/file/d/1Y5bigQzjp5ZHA2Csfx2NujJKe8YMQmvY/view?usp=drive_link"
              data-link-ko="https://drive.google.com/file/d/1GboaizG9iGPJDc0PrZ3XQZ_OtRViEATB/view?usp=drive_link">
-            <img src="images/ctw_game2.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/ctw_game2.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.ctw.event"></p>
           </a>
         </div>
@@ -496,7 +540,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-ja="https://docs.google.com/spreadsheets/d/1HXCRjK-rVLDh_u2B76Rb05mtErEbrieIa4ZFLXxUvOI/edit?usp=sharing"
              data-link-en="https://docs.google.com/spreadsheets/d/1HXCRjK-rVLDh_u2B76Rb05mtErEbrieIa4ZFLXxUvOI/edit?usp=sharing"
              data-link-zh="https://docs.google.com/spreadsheets/d/1HXCRjK-rVLDh_u2B76Rb05mtErEbrieIa4ZFLXxUvOI/edit?usp=sharing">
-            <img src="images/a-qa.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/a-qa.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.qaCases"></p>
           </a>
           <!-- 伤害计算器（站点）也可按 pdf-link 保持一致，或改成普通外链 i18n-href。这里按 pdf-link 处理。 -->
@@ -504,7 +550,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-link-ja="https://kyoushingi-lab.github.io/Azurlane-damage-calc/"
              data-link-en="https://kyoushingi-lab.github.io/Azurlane-damage-calc/"
              data-link-zh="https://kyoushingi-lab.github.io/Azurlane-damage-calc/">
-            <img src="images/a-calc.png" alt="" class="showcase-preview rounded">
+            <div class="showcase-media">
+              <img src="images/a-calc.png" alt="" class="showcase-preview rounded">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.calc"></p>
           </a>
           <a href="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1636601495#gid=1636601495" class="showcase-card i18n-href block p-4 rounded-lg bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition"
@@ -512,7 +560,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
              data-href-en="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=1001275174#gid=1001275174"
              data-href-ko="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=274116773#gid=274116773"
              data-href-zh="https://docs.google.com/spreadsheets/d/1xtqzRt3AtjUgUp3fH1h7AesT6325qt5hdAQIhIplUOg/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
-            <img src="images/codex-acceptance-tool.png" alt="" class="showcase-preview rounded" loading="lazy" decoding="async" width="1536" height="1024">
+            <div class="showcase-media">
+              <img src="images/codex-acceptance-tool.png" alt="" class="showcase-preview rounded" loading="lazy" decoding="async" width="1536" height="1024">
+            </div>
             <p class="showcase-caption heading-card font-semibold text-center" data-i18n="works.yostar.codexAcceptance">Codexを活用した検収ツール</p>
           </a>
         </div>
@@ -734,35 +784,41 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
       </a>
     </div>
 
-    <div class="grid md:grid-cols-4 gap-6 mt-6">
-      <a class="i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
+    <div class="showcase-grid fan-grid mt-6">
+      <a class="showcase-card i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
          target="_blank"
          data-href-ja="https://drive.google.com/file/d/1_YynMcLh_OxLPuRGRAInp28xTLCaO4r8/view?usp=drive_link"
          data-href-en="https://drive.google.com/file/d/1_YynMcLh_OxLPuRGRAInp28xTLCaO4r8/view?usp=drive_link"
          data-href-zh="https://drive.google.com/file/d/1_YynMcLh_OxLPuRGRAInp28xTLCaO4r8/view?usp=drive_link">
-        <img src="images/yuluna-fanletter1.png" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
-        <p class="heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan1"></p>
+        <div class="showcase-media">
+          <img src="images/yuluna-fanletter1.png" alt="" class="showcase-preview rounded-lg">
+        </div>
+        <p class="showcase-caption heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan1"></p>
       </a>
 
-      <a class="i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
+      <a class="showcase-card i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
          target="_blank"
          data-href-ja="https://drive.google.com/file/d/1WLIOfHdVWCFI4AFgvUaOvZMiBPLp2m8z/view?usp=drive_link"
          data-href-en="https://drive.google.com/file/d/1WLIOfHdVWCFI4AFgvUaOvZMiBPLp2m8z/view?usp=drive_link"
          data-href-zh="https://drive.google.com/file/d/1WLIOfHdVWCFI4AFgvUaOvZMiBPLp2m8z/view?usp=drive_link">
-        <img src="images/yuluna-fanletter2.png" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
-        <p class="heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan2"></p>
+        <div class="showcase-media">
+          <img src="images/yuluna-fanletter2.png" alt="" class="showcase-preview rounded-lg">
+        </div>
+        <p class="showcase-caption heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan2"></p>
       </a>
 
-      <a class="i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
+      <a class="showcase-card i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
          target="_blank"
          data-href-ja="https://drive.google.com/file/d/1bE25InezwX7JGWeJK8CmJUqkeNCsEqcP/view?usp=drive_link"
          data-href-en="https://drive.google.com/file/d/1bE25InezwX7JGWeJK8CmJUqkeNCsEqcP/view?usp=drive_link"
          data-href-zh="https://drive.google.com/file/d/1bE25InezwX7JGWeJK8CmJUqkeNCsEqcP/view?usp=drive_link">
-        <img src="images/yuluna-fanletter3.jpg" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
-        <p class="heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan3"></p>
+        <div class="showcase-media">
+          <img src="images/yuluna-fanletter3.jpg" alt="" class="showcase-preview rounded-lg">
+        </div>
+        <p class="showcase-caption heading-card text-center font-semibold" data-i18n="me.oshikatsu.fan3"></p>
       </a>
 
-      <a class="i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
+      <a class="showcase-card i18n-href block p-4 bg-gray-50 dark:bg-gray-700 rounded-xl shadow hover:shadow-lg transition transform hover:scale-105"
          target="_blank"
          data-href-ja="https://drive.google.com/file/d/1fD5ldD3apfF7swfiVcMGBc-ybWSBkUTw/view?usp=drive_link"
          data-href-en="https://drive.google.com/file/d/1iQx7LuRntIDSXSeeSWDJQuHscse_MsM0/view?usp=drive_link"
@@ -770,8 +826,10 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
          data-href-ko="https://drive.google.com/file/d/1MWNTxtcKnyMR3hc6oQCrESWuNdiIJg7f/view?usp=drive_link"
 		 
 		 ">
-        <img src="images/yuluna-event.png" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
-        <p class="heading-card text-center font-semibold" data-i18n="me.oshikatsu.event"></p>
+        <div class="showcase-media">
+          <img src="images/yuluna-event.png" alt="" class="showcase-preview rounded-lg">
+        </div>
+        <p class="showcase-caption heading-card text-center font-semibold" data-i18n="me.oshikatsu.event"></p>
       </a>
     </div>
   </section>
