@@ -158,7 +158,6 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
       text-align: right;
       font: inherit;
       font-weight: 700;
-      color: #4f46e5;
       cursor: pointer;
       list-style: none;
     }
@@ -195,12 +194,14 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
       display: block;
       padding: .4rem .65rem;
       border-radius: .25rem;
-      color: inherit;
       text-align: left;
       text-decoration: none;
     }
     .resume-options a:hover { background: rgb(79 70 229 / 8%); }
-    .dark .resume-disclosure > summary { color: #c4b5fd; }
+    .resume-disclosure > summary,
+    .resume-options a { color: #4f46e5; }
+    .dark .resume-disclosure > summary,
+    .dark .resume-options a { color: #c4b5fd; }
     .dark .resume-options { background: var(--surface, #1f2937); border-color: var(--line, #475569); }
   </style>
 </head>
