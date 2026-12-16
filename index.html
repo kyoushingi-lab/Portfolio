@@ -27,12 +27,8 @@
     /* Swiper 主题（与标题色一致） */
     .swiper-pagination-bullet{background:#4f46e5!important;opacity:.5}
     .swiper-pagination-bullet-active{background:#4f46e5!important;opacity:1}
-    .swiper-button-next,.swiper-button-prev{color:#4f46e5!important;fill:#4f46e5!important;stroke:#4f46e5!important;transition:color .3s}
-    .swiper-button-next:hover,.swiper-button-prev:hover{color:#4338ca!important}
     .dark .swiper-pagination-bullet{background:#818cf8!important}
     .dark .swiper-pagination-bullet-active{background:#818cf8!important}
-    .dark .swiper-button-next,.dark .swiper-button-prev{color:#818cf8!important;fill:#818cf8!important;stroke:#818cf8!important}
-    .dark .swiper-button-next:hover,.dark .swiper-button-prev:hover{color:#a5b4fc!important}
 
     /* 语言切换：完全透明，继承导航背景；间距与月亮一致；无白块 */
     .lang-switch{display:inline-flex;align-items:center;gap:1rem;padding:.35rem .6rem;border-radius:9999px;background:transparent;border:none}
@@ -652,8 +648,6 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
           <div class="swiper-slide"><img src="images/cat3.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
           <div class="swiper-slide"><img src="images/cat4.jpg" alt="Nerine" class="w-full object-cover rounded-lg"></div>
         </div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
         <div class="swiper-pagination"></div>
       </div>
     </div>
@@ -697,8 +691,6 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
           <div class="swiper-slide"><img src="images/travel2.jpg" class="w-full h-72 object-cover rounded-lg"></div>
           <div class="swiper-slide"><img src="images/travel3.jpg" class="w-full h-72 object-cover rounded-lg"></div>
         </div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
         <div class="swiper-pagination"></div>
       </div>
     </div>
@@ -858,7 +850,21 @@ window.addEventListener("scroll", ()=> backToTop.style.display = window.scrollY>
 backToTop.addEventListener("click", ()=> window.scrollTo({top:0,behavior:"smooth"}));
 
 // Swiper
-new Swiper(".swiper",{ loop:true, pagination:{el:".swiper-pagination"}, navigation:{nextEl:".swiper-button-next",prevEl:".swiper-button-prev"} });
+if (window.Swiper) {
+  document.querySelectorAll('#me .swiper').forEach(container => {
+    new window.Swiper(container, {
+      loop: true,
+      grabCursor: true,
+      simulateTouch: true,
+      pagination: { el: container.querySelector('.swiper-pagination'), clickable: true },
+      autoplay: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      }
+    });
+  });
+}
 
 /* ============ i18n（默认 JA） ============ */
 const i18n = {
