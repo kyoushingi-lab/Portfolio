@@ -687,20 +687,6 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   </div>
 </div>
 
- <section id="kpop" class="mb-12 mt-4" aria-labelledby="kpop-title">
-   <h3 id="kpop-title" class="heading-subsection font-semibold text-xl mb-6 text-indigo-600 dark:text-indigo-400" data-i18n="me.kpop">推し活</h3>
-   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-     <a href="https://aespa-official.jp/" class="block rounded-xl p-4 bg-gray-50 dark:bg-gray-700 shadow hover:shadow-xl transition" target="_blank" rel="noopener noreferrer">
-       <h4 class="heading-card font-semibold mb-3">aespa</h4>
-       <img src="https://aespa-official.jp/aspect/wp-content/themes/kissntell/img/slider/02.webp" alt="" class="w-full rounded-lg object-cover" style="aspect-ratio: 16 / 9;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-     </a>
-     <a href="https://artist.mnetplus.world/main/stg/rescene-official/home" class="block rounded-xl p-4 bg-gray-50 dark:bg-gray-700 shadow hover:shadow-xl transition" target="_blank" rel="noopener noreferrer">
-       <h4 class="heading-card font-semibold mb-3">RESCENE</h4>
-       <img src="https://pbs.twimg.com/media/G6iDfUgbAAAhZyt.jpg" alt="" class="w-full rounded-lg object-cover" style="aspect-ratio: 16 / 9;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-     </a>
-   </div>
- </section>
-
   <!-- 旅行 -->
   <div class="mb-12">
     <h3 class="heading-subsection font-semibold text-xl mb-3 text-indigo-600 dark:text-indigo-400" data-i18n="me.travel.title"></h3>
@@ -721,9 +707,25 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
             class="rounded-lg shadow-md border border-indigo-200 dark:border-indigo-600 transition transform hover:shadow-xl hover:scale-105"></iframe>
   </div>
 
- <!-- 推し活 -->
-  <div class="mb-12">
-    <h3 class="heading-subsection font-semibold text-xl mb-6 text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.title"></h3>
+  <!-- 推し活 -->
+  <section id="oshikatsu" class="mb-12" aria-labelledby="oshikatsu-title">
+    <h3 id="oshikatsu-title" class="heading-subsection font-semibold text-xl mb-6 text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.title"></h3>
+
+    <section id="kpop" class="mb-8" aria-labelledby="kpop-title">
+      <h4 id="kpop-title" class="heading-card mb-3 text-indigo-600 dark:text-indigo-400" data-i18n="me.kpop">K-pop</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <a href="https://aespa-official.jp/" class="block rounded-xl p-4 bg-gray-50 dark:bg-gray-700 shadow hover:shadow-xl transition" target="_blank" rel="noopener noreferrer">
+          <h5 class="heading-card font-semibold mb-3">aespa</h5>
+          <img src="https://aespa-official.jp/aspect/wp-content/themes/kissntell/img/slider/02.webp" alt="" class="w-full rounded-lg object-cover" style="aspect-ratio: 16 / 9;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <a href="https://artist.mnetplus.world/main/stg/rescene-official/home" class="block rounded-xl p-4 bg-gray-50 dark:bg-gray-700 shadow hover:shadow-xl transition" target="_blank" rel="noopener noreferrer">
+          <h5 class="heading-card font-semibold mb-3">RESCENE</h5>
+          <img src="https://pbs.twimg.com/media/G6iDfUgbAAAhZyt.jpg" alt="" class="w-full rounded-lg object-cover" style="aspect-ratio: 16 / 9;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+      </div>
+    </section>
+
+    <h4 class="heading-card mb-4 text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.activitiesTitle">応援活動</h4>
 
     <div class="grid grid-cols-1 mb-6">
       <a class="i18n-href portfolio-card flex items-center p-4 rounded-xl bg-gray-50 dark:bg-gray-700 shadow hover:shadow-lg transition transform hover:scale-105"
@@ -734,7 +736,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
         <img src="images/yurika-weibo-avatar.jpg" alt="Weibo"
              class="w-20 h-20 rounded-full object-cover border border-gray-300 dark:border-gray-600 shadow-md mr-4">
         <div>
-          <h4 class="heading-card font-semibold text-lg text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.weiboTitle">「中村ゆりか中国語日記」（Weibo）</h4>
+          <h5 class="heading-card font-semibold text-indigo-600 dark:text-indigo-400" data-i18n="me.oshikatsu.weiboTitle">「中村ゆりか中国語日記」（Weibo）</h5>
           <p class="text-sm text-gray-600 dark:text-gray-300" data-i18n="me.oshikatsu.weiboDesc">非公式のファンアカウントです。主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。</p>
         </div>
       </a>
@@ -780,7 +782,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
         <p class="heading-card text-center font-semibold" data-i18n="me.oshikatsu.event"></p>
       </a>
     </div>
-  </div>
+  </section>
 
   <!-- グッズ製作 -->
   <div class="mb-12">
@@ -911,7 +913,7 @@ const i18n = {
     tools:{title:"4. 使用ツール"},
     me:{
       title:"5. 私について",
-      kpop: "推し活",
+      kpop: "K-pop",
       cat:{
 	      section: "猫",
           name: "ネリネ (Nerine)",
@@ -923,6 +925,7 @@ const i18n = {
       travel:{title:"旅行"},
       oshikatsu:{
         title:"推し活",
+        activitiesTitle:"応援活動",
         weiboTitle:"「中村ゆりか中国語日記」（Weibo）",
         weiboDesc:"非公式のファンアカウントです。主要メンバーとして運営に参加し、翻訳や応援活動の情報を発信しています。",
         fan1:"Fanletter Book製作①",fan2:"Fanletter Book製作②",fan3:"Fanletter Book製作③",event:"応援イベント企画"
@@ -983,7 +986,7 @@ const i18n = {
     tools:{title:"4. Tools"},
     me:{
       title:"5. Get to Know Me",
-      kpop: "Favorite K-pop Groups",
+      kpop: "K-pop",
       cat:{
 	  section: "Cat",
       name: "Nerine",
@@ -994,7 +997,8 @@ const i18n = {
       desc:"Nerine is my beloved family. She brings comfort and energy and supports me in everyday life and work."},
       travel:{title:"Travel"},
       oshikatsu:{
-        title:"Oshi Activities",
+        title:"Fandom",
+        activitiesTitle:"Fan Activities",
         weiboTitle:"“Yurika Nakamura’s Chinese Diary” (Weibo)",
         weiboDesc:"I’m a core member of the team behind this unofficial account. I share translations and fan activity updates.",
         fan1:"Fanletter Book I",fan2:"Fanletter Book II",fan3:"Fanletter Book III",event:"Cheering Event Plan"
@@ -1066,7 +1070,8 @@ const i18n = {
       desc:"奈莉奈是与我生活在一起的重要家人，带来治愈与活力，也是我工作与生活的支撑。"},
       travel:{title:"旅行"},
       oshikatsu:{
-        title:"应援活动",
+        title:"粉丝活动",
+        activitiesTitle:"应援活动",
         weiboTitle:"「中村百合香中文日记」（Weibo）",
         weiboDesc:"「中村百合香中文日记」是非官方粉丝账号。我作为主要成员参与运营，发布翻译和应援活动资讯。",
         fan1:"活动应援册制作①",fan2:"活动应援册制作②",fan3:"活动应援册制作③",event:"线下应援活动企划"
@@ -1164,7 +1169,7 @@ const i18n = {
     },
     "me": {
       "title": "5. 나의 이야기",
-      "kpop": "좋아하는 K-pop 그룹",
+      "kpop": "K-pop",
       "cat": {
         "section": "반려묘",
         "name": "네리네 (Nerine)",
@@ -1183,6 +1188,7 @@ const i18n = {
       },
       "oshikatsu": {
         "title": "팬 활동",
+        "activitiesTitle": "응원 활동",
         "weiboTitle": "「나카무라 유리카 중국어 일기」 (Weibo)",
         "weiboDesc": "비공식 팬 계정입니다. 주요 운영진으로 참여해 번역 콘텐츠와 응원 활동 소식을 전합니다.",
         "fan1": "팬레터북 제작 ①",
