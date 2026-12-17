@@ -98,9 +98,9 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 .showcase-grid > .showcase-card {
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+  gap: .625rem;
   min-width: 0;
-  padding: 1rem;
+  padding: .875rem;
 }
 .work-poster-grid {
   max-width: 56rem;
@@ -113,7 +113,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 .showcase-media {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 460 / 215;
 }
 .showcase-grid .showcase-preview {
   height: auto;
@@ -134,7 +134,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 #works .showcase-preview[src$="/a-qa.png"] { --preview-scale: 1.06; }
 #works .showcase-preview[src$="/a-calc.png"] { --preview-scale: 1.04; }
 #works .showcase-preview[src$="/codex-acceptance-tool.png"] { --preview-scale: 1.42; }
-.showcase-caption { min-block-size: 4.75rem; overflow-wrap: anywhere; }
+.showcase-caption { min-block-size: 3.5rem; overflow-wrap: anywhere; }
 .showcase-card > p.showcase-caption { display: grid; place-content: center; }
 .showcase-caption > p { margin-top: .25rem; }
 @media (min-width: 640px) {
@@ -145,6 +145,11 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 }
 @media (min-width: 1024px) {
   .showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .showcase-grid.fan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .showcase-card > .showcase-preview,
+  .showcase-card > .showcase-media { height: clamp(7.25rem, 12vw, 10rem); }
 }
 /* Keep homepage typography consistent with the localized heading scale. */
 :is(#hero, #tab-home) h1 { font-family: Inter, sans-serif; }
