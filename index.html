@@ -195,19 +195,25 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 @media (min-width:768px) {
   #me { --about-media-height:calc((100cqw - 5.5rem) * 9 / 32); }
 }
-#me #kpop img,
+#me { --about-card-height:calc(var(--about-media-height) + 4.5rem); }
+#me #kpop > .grid > a { min-height:var(--about-card-height); }
+#me #kpop img {
+  display:block;
+  width:100%;
+  height:var(--about-media-height);
+}
 #me [data-i18n="me.travel.title"] ~ div > .swiper,
 #me [data-i18n="me.travel.title"] ~ iframe {
   display:block;
   width:100%;
-  height:var(--about-media-height);
+  height:var(--about-card-height);
   transform:none;
 }
 #me [data-i18n="me.travel.title"] ~ div .swiper-slide img { height:100%; }
 
 #me .cat-gallery {
   align-self:start;
-  height:var(--about-media-height);
+  height:var(--about-card-height);
 }
 #me .cat-gallery::before { content:none; }
   </style>
