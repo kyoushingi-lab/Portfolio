@@ -171,13 +171,11 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   :is(#hero, #tab-home) [data-i18n="hero.roles"] { font-size: 1rem; }
 }
 
-/* Full-width features share the same frame and keep the complete cover in view. */
 #portfolio img[src$="/flowers-pdf-preview.png"],
 :is(#me, #oshigoods) img[src$="/Elysia-goods.png"] {
-  width: 100%;
-  height: clamp(15rem, 30vw, 23rem);
-  object-fit: contain;
-  object-position: center;
+  height: auto;
+  min-height: clamp(9rem, 20vw, 14rem);
+  aspect-ratio: 21 / 5;
 }
   </style>
   <style>
